@@ -1,0 +1,17 @@
+/* UNOFFICIAL */
+This is not Courtney Rose's site. A friend made it, as a tribute.
+Courtney Rose has not been asked, and has not agreed to anything here.
+Courtney Rose's own site: https://myarchitectera.com/
+
+/* WHO MADE IT */
+Made by: Christopher (drasticstatic on GitHub)
+Where: https://github.com/drasticstatic
+With: Alfred (Claude Code), an AI helper
+
+/* TO CHANGE IT OR CLOSE IT */
+One word from Courtney Rose is enough, said to Christopher in any way,
+or written as an issue: https://github.com/Courtney-McClure/Courtney-McClure.github.io/issues
+
+/* WHAT IT IS MADE WITH */
+Next.js, React, Tailwind CSS, Atkinson Hyperlegible (SIL Open Font License)
+Pages read last: 2026-12-24

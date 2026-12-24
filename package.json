@@ -1,0 +1,32 @@
+{
+  "name": "courtney-mcclure-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial: a friend's index of what Courtney Rose has published. Not Courtney Rose's site. Every word lives in src/data.",
+  "author": "drasticstatic (https://github.com/drasticstatic)",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check-links": "python3 -I scripts/check-links.py"
+  },
+  "dependencies": {
+    "next": "^16.4.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.4.3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
