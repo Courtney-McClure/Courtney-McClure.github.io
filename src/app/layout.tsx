@@ -8,6 +8,7 @@ import GiveWindow from "@/components/GiveWindow";
 import Nav from "@/components/Nav";
 import Notice from "@/components/Notice";
 import { maker, site } from "@/data/site";
+import "../../public/nav/nav.css";
 import "./globals.css";
 
 /* The typeface is a file in this repository (src/fonts, with its license), served from this site itself. */

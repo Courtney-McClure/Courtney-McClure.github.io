@@ -96,7 +96,8 @@ python3 -I scripts/check-links.py   # every link and file in out/ resolves; noth
 | [`src/app/`](./src/app) | the pages (front, the index, two doors, this home, give), the page for a wrong address, and the styles |
 | [`src/components/`](./src/components) | the notice and its badge, the door to myarchitectera.com, the bar at the foot, the open ring and the give window |
 | [`src/notice/notice.js`](./src/notice/notice.js) | how the notice behaves. The record and the reading room's window carry the same file |
-| [`src/bar/bar.js`](./src/bar/bar.js) | how the bar at the foot behaves: the line that shows how far down one is, and the cookie's window with its two jumps and the list of what is kept |
+| [`src/bar/bar.js`](./src/bar/bar.js) | how the bar at the foot behaves: the arrows for links that do not fit, and the cookie's window with the list of what is kept |
+| [`public/nav/`](./public/nav) | how far down the page one is, and the two round buttons, up and down: the lab's [shared pattern](https://github.com/drasticstatic/my-template/tree/main/patterns/up-and-down), copied unchanged |
 | [`UNOFFICIAL.md`](./UNOFFICIAL.md), [`public/humans.txt`](./public/humans.txt), [`public/llms.txt`](./public/llms.txt) | who made this, said for people and for programs |
 | [`src/fonts/`](./src/fonts) | the typeface, its license and where it came from |
 | [`tests/`](./tests) | what must stay true of every finished page |

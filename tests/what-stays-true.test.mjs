@@ -74,16 +74,18 @@ test("the door to Courtney Rose's own site comes before anything of ours on ever
   }
 });
 
-test("the bar at the foot: Courtney Rose's own site first, both jumps in the cookie's window, and the whole list of what is kept", () => {
-  const scripts = ["src/notice/notice.js", "src/bar/bar.js"].map((f) => readFileSync(f, "utf8")).join("\n");
+test("the bar at the foot: Courtney Rose's own site first, the page's two round buttons, and the whole list of what is kept", () => {
+  const scripts = ["src/notice/notice.js", "src/bar/bar.js", "public/nav/nav.js"].map((f) => readFileSync(f, "utf8")).join("\n");
   assert.deepEqual([...scripts.matchAll(/KEY = "([^"]+)"/g)].map((m) => m[1]), site.bar.keeps.map((k) => k.key));
   assert.doesNotMatch(scripts, /localStorage|document\.cookie|fetch\(|sendBeacon|XMLHttpRequest/);
+  assert.match(read("nav/nav.js"), /Back to the top[\s\S]*To the foot of the page/);
   for (const f of pages) {
     const html = read(f);
+    assert.ok(html.includes("/nav/nav.js"), f);
     const bar = html.match(/<aside id="bar"[\s\S]*?<\/aside>/)?.[0] ?? "";
     assert.equal(bar.match(/<a [^>]*href="([^"]+)"/)?.[1], OWN, f);
     const box = html.match(/<dialog id="around"[\s\S]*?<\/dialog>/)?.[0] ?? "";
-    for (const part of ['data-jump="top"', 'data-jump="bottom"', "data-bar-forget", "data-bar-close"]) assert.ok(box.includes(part), `${f}: ${part}`);
+    for (const part of ['data-rail-to="top"', 'data-rail-to="foot"', "data-bar-forget", "data-bar-close"]) assert.ok(box.includes(part), `${f}: ${part}`);
     for (const { key } of site.bar.keeps) assert.ok(box.includes(key), `${f}: ${key}`);
   }
 });

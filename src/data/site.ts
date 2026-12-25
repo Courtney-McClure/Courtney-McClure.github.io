@@ -86,7 +86,7 @@ export const site = {
 
   /**
    * The bar that stays at the foot of the screen: the cookie (a drawing; no cookie is set), the way to Courtney Rose's own
-   * site, how far down the page one is, and the ways out. How it behaves is in src/bar/bar.js.
+   * site, the ways out, and two round buttons, up and down (public/nav). How it behaves is in src/bar/bar.js.
    * `keeps` lists everything this site keeps in a visitor's browser, by its real name. Add to it before anything new is kept.
    */
   bar: {
@@ -100,11 +100,9 @@ export const site = {
     ],
     more: "More links to the right",
     back: "More links to the left",
-    down: "More below",
-    up: "Back to the top",
     title: "Around this page",
-    top: "Jump to the top",
-    bottom: "Jump to the bottom",
+    top: "To the top of this window",
+    foot: "To the foot of this window",
     remembers: "What this site remembers",
     keeps: [{ key: "unofficial-home-notice", text: "That you answered the notice. It is kept in this tab only, and it goes when you close the tab." }],
     kept: "Kept now.",

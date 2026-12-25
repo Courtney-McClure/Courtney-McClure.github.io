@@ -1,9 +1,11 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import Script from "next/script";
 import { site } from "@/data/site";
 
 /*
- * The bar that stays at the foot of the screen on every page. The cookie opens one window: the two jumps, and what this site
+ * The bar that stays at the foot of the screen on every page. Two round buttons at its right end go up to the top of the page and
+ * down to its foot; they are the lab's shared pattern, copied unchanged (public/nav). The cookie opens one window: what this site
  * remembers. Courtney Rose's own site is the first link in it, so the real door is never more than one press away.
  * The words are in src/data/site.ts (`bar`); the behavior is in src/bar/bar.js, written into the page like the notice's.
  */
@@ -58,29 +60,11 @@ export default function Bar() {
           <button type="button" className="bar-button bar-more" data-bar-slide="1" aria-label={bar.more} title={bar.more}>
             <Arrow way="right" />
           </button>
-          <button type="button" className="bar-turn bar-down" data-jump="bottom">
-            <span>{bar.down}</span>
-            <Arrow way="down" />
-          </button>
-          <button type="button" className="bar-turn bar-up" data-jump="top">
-            <span>{bar.up}</span>
-            <Arrow way="up" />
-          </button>
         </div>
       </aside>
       <dialog id="around" className="window" aria-labelledby="around-title" suppressHydrationWarning>
         <div className="window-in">
           <h2 id="around-title">{bar.title}</h2>
-          <div className="jumps">
-            <button type="button" className="button" data-jump="top">
-              <Arrow way="up" />
-              {bar.top}
-            </button>
-            <button type="button" className="button" data-jump="bottom">
-              <Arrow way="down" />
-              {bar.bottom}
-            </button>
-          </div>
           <h3>{bar.remembers}</h3>
           <ul className="keeps">
             {bar.keeps.map((item) => (
@@ -101,8 +85,18 @@ export default function Bar() {
             </button>
           </div>
         </div>
+        {/* Up and down inside the window, shown only when it is taller than the screen. */}
+        <div className="rail" data-rail hidden suppressHydrationWarning>
+          <button type="button" className="nav-button" data-rail-to="top" aria-label={bar.top} title={bar.top} suppressHydrationWarning>
+            <Arrow way="up" />
+          </button>
+          <button type="button" className="nav-button" data-rail-to="foot" aria-label={bar.foot} title={bar.foot} suppressHydrationWarning>
+            <Arrow way="down" />
+          </button>
+        </div>
       </dialog>
       <script dangerouslySetInnerHTML={{ __html: script }} />
+      <Script src="/nav/nav.js" strategy="afterInteractive" data-into=".bar-in" />
     </>
   );
 }
