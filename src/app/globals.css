@@ -585,6 +585,9 @@
     margin-inline: 0.75rem;
     --nav-size: 44px;
   }
+  .rail .nav-button {
+    flex: none;
+  }
   .rail[hidden] {
     display: none;
   }
