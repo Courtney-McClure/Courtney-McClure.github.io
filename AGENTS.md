@@ -41,9 +41,10 @@ hands it over or closes it.** Every helper here keeps to these, above anything e
 - `indexable` changes only on Courtney Rose's word. Every page carries `noindex`, `public/robots.txt` explains why search
   engines are not blocked, and there is no sitemap.
 - The door to myarchitectera.com stays the first and the largest link on every page. The notice, the banner for a browser
-  without JavaScript, and the badge stay on every page.
-- `standing` in `site.ts` is the one value that says how things stand with Courtney Rose. After it changes, the lab runs its
-  `say-it-in-the-code.py`, which carries the new sentence to every README, `UNOFFICIAL.md`, the record and the reading room.
+  without JavaScript, the line at the top and the badge stay on every page while the home is unofficial.
+- `standing` in `standing.ts` is the one switch that says how things stand with Courtney Rose: `unofficial`, `with-permission` or
+  `theirs`. Only Courtney Rose's own word moves it. Never edit it alone: the lab's `move-the-switch.py` moves it here, in the record
+  and on the organization's page together, and lists what is left to change by hand. `npm run check-standings` builds and tests all three.
 - A new line needs its own public page and the day it was read. No picture of a person goes in; the tests refuse one.
 - `give.ways` holds only a way to give that Courtney Rose publishes, with its page and day.
 - Leave the components, styles, workflow and scripts alone unless you are asked to change them by name.

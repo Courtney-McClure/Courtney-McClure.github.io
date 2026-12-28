@@ -7,7 +7,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { doors, groups, READ } from "../src/data/published.ts";
-import { site, standing } from "../src/data/site.ts";
+import { site } from "../src/data/site.ts";
+import { asked, everyStanding, own, says, standing, theirWords } from "../src/data/standing.ts";
 
 const files = readdirSync("out", { recursive: true });
 const pages = files.filter((f) => f.endsWith(".html"));
@@ -22,6 +23,43 @@ const words = (html) =>
     .replace(/[\s\u00a0]+/g, " ");
 const OWN = "https://myarchitectera.com/";
 const MAKER = "https://github.com/drasticstatic";
+/* Some promises are only for a home that is still unofficial, or still a friend's. The switch is src/data/standing.ts. */
+const whileUnofficial = { skip: standing !== "unofficial" && "the standing has moved on" };
+
+const flat = (line) => `${line.before} ${own.label} ${line.after}`.replace(/\s+/g, " ").replace(/ ([,.])/g, "$1");
+const plain = (html) => words(html).replace(/ ([,.])/g, "$1");
+
+test("the one switch: three standings, and each says what is true of it", () => {
+  assert.deepEqual(Object.keys(everyStanding), ["unofficial", "with-permission", "theirs"]);
+  const { unofficial: now, "with-permission": yes, theirs } = everyStanding;
+  assert.match(flat(now.top), /^Unofficial: a friend set this site up, not Courtney Rose\. .* is the real one, and one word from Courtney Rose hands this one over or takes it down\.$/);
+  assert.equal(now.foot, null);
+  assert.match(now.title + now.tag, / by a friend \(unofficial\)$/);
+  for (const s of [yes, theirs]) {
+    assert.equal(s.top, null);
+    assert.doesNotMatch(JSON.stringify(s), /unofficial/i);
+  }
+  assert.match(flat(yes.foot), /^Made by a friend, with Courtney Rose’s permission\./);
+  assert.equal(theirs.foot, null);
+  assert.doesNotMatch(JSON.stringify(theirs), /friend|permission/i);
+});
+
+test("this standing is what every page says: the line at the top, or the line at the foot, never both", () => {
+  for (const f of pages) {
+    const html = read(f);
+    const text = plain(html);
+    assert.equal(/class="[^"]*top-line/.test(html), says.top !== null, f);
+    assert.equal(text.includes(flat(everyStanding.unofficial.top)), standing === "unofficial", f);
+    assert.equal(text.includes(flat(everyStanding["with-permission"].foot)), standing === "with-permission", f);
+    assert.equal(html.includes('id="notice"'), standing === "unofficial", f);
+    if (standing === "unofficial") assert.ok(html.indexOf("top-line") < html.search(/<a [^>]*class="door/), `${f}: the line comes before the door`);
+    else assert.doesNotMatch(text, /unofficial|has not (been asked|agreed)|not by Courtney Rose/i, f);
+    if (standing === "theirs") {
+      assert.doesNotMatch(html, /<meta name="(author|publisher)"/, f);
+      if (theirWords) assert.ok(text.includes(theirWords), f);
+    }
+  }
+});
 
 test("every page is there, and the switch for search is off", () => {
   for (const f of ["index.html", "404.html", ...["published", "doors", "this-home", "give"].map((p) => `${p}/index.html`)]) assert.ok(pages.includes(f), f);
@@ -34,7 +72,7 @@ test("every page asks not to be listed, and there is no sitemap", () => {
   assert.doesNotMatch(read("robots.txt"), /^sitemap:/im);
 });
 
-test("every page carries the notice: a labelled dialog, its two answers in order, and the script that opens it", () => {
+test("every page carries the notice: a labelled dialog, its two answers in order, and the script that opens it", whileUnofficial, () => {
   for (const f of pages) {
     const html = read(f);
     const box = html.match(/<dialog[^>]*id="notice"[\s\S]*?<\/dialog>/)?.[0];
@@ -42,7 +80,7 @@ test("every page carries the notice: a labelled dialog, its two answers in order
     assert.match(box, /role="alertdialog"/, f);
     assert.match(box, /aria-labelledby="notice-title"/, f);
     assert.match(box, /aria-describedby="notice-words"/, f);
-    assert.ok(box.includes(`data-standing="${standing}"`), f);
+    assert.ok(box.includes(`data-standing="${asked}"`), f);
     const said = words(box);
     assert.match(said, /made by a friend, Christopher \( ?drasticstatic ?on GitHub\), not by Courtney Rose/, f);
     assert.ok(said.includes(site.notice.stands), f);
@@ -54,7 +92,7 @@ test("every page carries the notice: a labelled dialog, its two answers in order
   }
 });
 
-test("without JavaScript the same words stand as a banner, and the badge is on every page", () => {
+test("without JavaScript the same words stand as a banner, and the badge is on every page", whileUnofficial, () => {
   for (const f of pages) {
     const strip = read(f).split('<dialog id="notice"')[0];
     assert.ok(words(strip).includes(site.notice.stands), f);
@@ -76,7 +114,8 @@ test("the door to Courtney Rose's own site comes before anything of ours on ever
 
 test("the bar at the foot: Courtney Rose's own site first, the page's two round buttons, and the whole list of what is kept", () => {
   const scripts = ["src/notice/notice.js", "src/bar/bar.js", "public/nav/nav.js"].map((f) => readFileSync(f, "utf8")).join("\n");
-  assert.deepEqual([...scripts.matchAll(/KEY = "([^"]+)"/g)].map((m) => m[1]), site.bar.keeps.map((k) => k.key));
+  if (standing === "unofficial") assert.deepEqual([...scripts.matchAll(/KEY = "([^"]+)"/g)].map((m) => m[1]), site.bar.keeps.map((k) => k.key));
+  else assert.deepEqual(site.bar.keeps, []);
   assert.doesNotMatch(scripts, /localStorage|document\.cookie|fetch\(|sendBeacon|XMLHttpRequest/);
   assert.match(read("nav/nav.js"), /Back to the top[\s\S]*To the foot of the page/);
   for (const f of pages) {
@@ -85,26 +124,27 @@ test("the bar at the foot: Courtney Rose's own site first, the page's two round 
     const bar = html.match(/<aside id="bar"[\s\S]*?<\/aside>/)?.[0] ?? "";
     assert.equal(bar.match(/<a [^>]*href="([^"]+)"/)?.[1], OWN, f);
     const box = html.match(/<dialog id="around"[\s\S]*?<\/dialog>/)?.[0] ?? "";
-    for (const part of ['data-rail-to="top"', 'data-rail-to="foot"', "data-bar-forget", "data-bar-close"]) assert.ok(box.includes(part), `${f}: ${part}`);
+    for (const part of ['data-rail-to="top"', 'data-rail-to="foot"', ...(site.bar.keeps.length ? ["data-bar-forget"] : []), "data-bar-close"]) assert.ok(box.includes(part), `${f}: ${part}`);
     for (const { key } of site.bar.keeps) assert.ok(box.includes(key), `${f}: ${key}`);
   }
 });
 
-test("no title is only a person's name, and every one says unofficial", () => {
-  for (const f of pages) assert.match(read(f), /<title>[^<]*set up for Courtney Rose by a friend \(unofficial\)<\/title>/, f);
+test("no title is only a person's name, and every one says how the home stands", () => {
+  assert.notEqual(site.title, site.about);
+  for (const f of pages) assert.ok(read(f).match(/<title>([^<]*)<\/title>/)[1].endsWith(site.title + says.tag), f);
 });
 
-test("for programs: the author and the publisher are drasticstatic, and Courtney Rose is only what the site is about", () => {
+test("for programs: the author and the publisher are drasticstatic, and Courtney Rose is only what the site is about", { skip: standing === "theirs" && "nobody is named once the keys are Courtney Rose's" }, () => {
   for (const f of pages) {
     const html = read(f);
-    assert.match(html, /<meta name="author" content="Christopher \(drasticstatic on GitHub\), a friend\. Not Courtney Rose\."/, f);
+    assert.match(html, /<meta name="author" content="Christopher \(drasticstatic on GitHub\), a friend(\. Not Courtney Rose|, with Courtney Rose’s permission)\."/, f);
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     assert.equal(blocks.length, 1, f);
     for (const role of ["author", "creator", "publisher"]) assert.equal(blocks[0][role].url, MAKER, `${f}: ${role}`);
     assert.deepEqual(blocks[0].about, { "@type": "Person", name: "Courtney Rose", sameAs: [OWN] }, f);
   }
   for (const f of ["humans.txt", "llms.txt"]) {
-    assert.match(read(f), /unofficial/i, f);
+    assert.equal(/unofficial/i.test(read(f)), (process.env.FILES_STAND_AT ?? standing) === "unofficial", f);
     assert.ok(read(f).includes(OWN) && read(f).includes("drasticstatic"), f);
   }
   for (const f of ["UNOFFICIAL.md", "AGENTS.md"]) assert.ok(existsSync(f), f);

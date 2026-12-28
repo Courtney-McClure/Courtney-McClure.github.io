@@ -66,6 +66,7 @@ export default function Bar() {
         <div className="window-in">
           <h2 id="around-title">{bar.title}</h2>
           <h3>{bar.remembers}</h3>
+          {bar.keeps.length === 0 ? <p>{bar.nothing}</p> : null}
           <ul className="keeps">
             {bar.keeps.map((item) => (
               <li key={item.key} data-kept={item.key} suppressHydrationWarning>
@@ -77,9 +78,11 @@ export default function Bar() {
           <p>{bar.sent}</p>
           <p className="soft">{bar.beside}</p>
           <div className="jumps">
-            <button type="button" className="button" data-bar-forget>
-              {bar.forget}
-            </button>
+            {bar.keeps.length > 0 ? (
+              <button type="button" className="button" data-bar-forget>
+                {bar.forget}
+              </button>
+            ) : null}
             <button type="button" className="button" data-bar-close>
               {bar.close}
             </button>

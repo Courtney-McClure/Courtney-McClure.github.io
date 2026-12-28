@@ -8,6 +8,7 @@ import GiveWindow from "@/components/GiveWindow";
 import Nav from "@/components/Nav";
 import Notice from "@/components/Notice";
 import { maker, site } from "@/data/site";
+import { own, says, standing, theirWords } from "@/data/standing";
 import "../../public/nav/nav.css";
 import "./globals.css";
 
@@ -21,16 +22,16 @@ const text = localFont({
   display: "swap",
 });
 
-/* The author of this site is the friend who made it, never Courtney Rose. */
-const author = `${maker.name} (${maker.handle} on GitHub), a friend. Not Courtney Rose.`;
+/* The author of this site is the friend who made it, never Courtney Rose, until the keys are Courtney Rose's. Then nobody is named here. */
+const made = standing !== "theirs";
+const author = `${maker.name} (${maker.handle} on GitHub), a friend${standing === "unofficial" ? ". Not Courtney Rose." : ", with Courtney Rose’s permission."}`;
+const title = `${site.title}${says.tag}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.address),
-  title: { default: `${site.title} (unofficial)`, template: `%s | ${site.title} (unofficial)` },
+  title: { default: title, template: `%s | ${title}` },
   description: site.description,
-  authors: [{ name: author, url: maker.href }],
-  creator: maker.handle,
-  publisher: maker.handle,
+  ...(made ? { authors: [{ name: author, url: maker.href }], creator: maker.handle, publisher: maker.handle } : {}),
   /* Search engines: the switch is `indexable` in src/data/site.ts. */
   robots: site.indexable
     ? { index: true, follow: true }
@@ -44,12 +45,10 @@ const person = { "@type": "Person", name: maker.handle, url: maker.href };
 const facts = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: `${site.title} (unofficial)`,
+  name: title,
   url: site.address,
   description: site.description,
-  author: person,
-  creator: person,
-  publisher: person,
+  ...(made ? { author: person, creator: person, publisher: person } : {}),
   about: { "@type": "Person", name: site.about, sameAs: [site.door.href] },
 };
 
@@ -65,7 +64,7 @@ const tone = {
 } as CSSProperties;
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const { line, links } = site.foot;
+  const { speaks, line, links } = site.foot;
   return (
     <html lang={site.language} className={text.variable} style={tone} suppressHydrationWarning>
       <body>
@@ -84,7 +83,20 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {children}
         </main>
         <footer className="frame foot">
-          <p>{line}</p>
+          {says.foot ? (
+            <p className="foot-says">
+              {says.foot.before}
+              <a href={own.href} className="text-link">
+                {own.label}
+              </a>
+              {says.foot.after}
+            </p>
+          ) : null}
+          {standing === "theirs" && theirWords ? <p className="foot-says">{theirWords}</p> : null}
+          <p>
+            {speaks}
+            {line}
+          </p>
           <ul>
             {links.map((link) => (
               <li key={link.href}>

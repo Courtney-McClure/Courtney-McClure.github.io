@@ -3,6 +3,8 @@
  * copied exactly from the page the line opens. No price, no result, no summary of our own. Read a page again before you
  * change its line or its day.
  */
+import { standing, unofficial } from "./standing.ts";
+
 
 export const READ = { day: "December 24, 2026", iso: "2026-12-24" };
 
@@ -86,7 +88,11 @@ export const doors = {
 
 export const home = {
   title: "This home",
-  lead: "Unofficial: a friend’s tribute, made beside Courtney Rose’s own site and before Courtney Rose was asked. Christopher is here to help, not to take over. All of it is Courtney Rose’s to change, take over or close.",
+  lead: {
+    unofficial: "Unofficial: a friend’s tribute, made beside Courtney Rose’s own site and before Courtney Rose was asked. Christopher is here to help, not to take over. All of it is Courtney Rose’s to change, take over or close.",
+    "with-permission": "Made by a friend, Christopher, beside Courtney Rose’s own site, and kept with Courtney Rose’s permission. All of it is still Courtney Rose’s to change, take over or close.",
+    theirs: "Courtney Rose holds the keys of this home.",
+  }[standing],
   holds: {
     title: "What it can hold, if Courtney Rose wants it",
     items: [
@@ -102,7 +108,7 @@ export const home = {
       { name: "“Change this.”", line: "It is changed." },
       { name: "“Hand it over.”", line: "Courtney Rose becomes the owner on GitHub and holds the keys." },
       { name: "“Close it.”", line: "It comes down the same day. No reason is needed." },
-      { name: "Nothing at all.", line: "It goes on saying that it is unofficial. Silence is never read as a yes." },
+      ...(unofficial ? [{ name: "Nothing at all.", line: "It goes on saying that it is unofficial. Silence is never read as a yes." }] : []),
     ],
     link: { label: "Open an issue on GitHub", href: "https://github.com/Courtney-McClure/Courtney-McClure.github.io/issues" },
   },
@@ -120,7 +126,7 @@ export const home = {
       "Only public pages are a source, each with the day it was read.",
       "Search engines are asked not to list it.",
       "It sells nothing, takes no payment, and has no form, no tracker and no cookie.",
-      "Your browser keeps one thing for it, until you close the tab: that you answered the notice.",
+      unofficial ? "Your browser keeps one thing for it, until you close the tab: that you answered the notice." : "Your browser keeps nothing for it.",
     ],
   },
 };
