@@ -1,11 +1,13 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { maker, site, standing } from "@/data/site";
+import { asked, own, says } from "@/data/standing";
+import { maker, site } from "@/data/site";
 
 /*
  * Who made this home, said before anything else on every page.
  *   With JavaScript: a dialog that has to be answered before the page can be used, then a badge that stays and opens it again.
  *   Without JavaScript: the same words, as a banner at the top.
+ * Above them stands one calm line that says the same. All of it is here only while the home is unofficial (src/data/standing.ts).
  * The behavior is in src/notice/notice.js. It is written into the page, right after the dialog, so nothing can be used first.
  */
 const script = readFileSync(path.join(process.cwd(), "src/notice/notice.js"), "utf8");
@@ -30,8 +32,14 @@ function Words({ id }: { id?: string }) {
 
 export default function Notice() {
   const { badge, title, go, ok } = site.notice;
+  if (!says.top) return null;
   return (
     <>
+      <p className="frame top-line">
+        {says.top.before}
+        <a href={own.href}>{own.label}</a>
+        {says.top.after}
+      </p>
       <div className="strip">
         <div className="frame">
           <button type="button" className="badge" data-notice-open aria-haspopup="dialog">
@@ -55,7 +63,7 @@ export default function Notice() {
         aria-modal="true"
         aria-labelledby="notice-title"
         aria-describedby="notice-words"
-        data-standing={standing}
+        data-standing={asked}
         suppressHydrationWarning
       >
         <div className="notice-in">

@@ -43,7 +43,8 @@ between the quote marks, and commit. Before you do, read the rules in [`AGENTS.m
 | Setting | Today | What it does |
 | --- | --- | --- |
 | `indexable` | `false` | search engines are asked not to list the site. It becomes `true` only on Courtney Rose's word |
-| `standing` | `not-asked` | the wording of the notice, the banner and the badge. It changes to `told` once Courtney Rose knows of this home |
+| `standing`, in `src/data/standing.ts` | `"unofficial"` | **the one switch.** `"unofficial"`: a line at the top of every page, the notice and the badge. `"with-permission"`: one quiet line at the foot instead. `"theirs"`: the foot says only what Courtney Rose wants said. It moves only on Courtney Rose's own word, and `move-the-switch.py` in the home's lab moves it here, in the record and on the organization's page together |
+| `asked`, beside it | `"not-asked"` | read only while the home is unofficial. It becomes `"told"` once Courtney Rose knows of this home |
 | `READ` (in `published.ts`) | December 24, 2026 | the day every line was read. Read a page again before you change its line |
 | `give.ways` | empty | the give page and window show a kept place until Courtney Rose publishes a way to give |
 | `tone` | plum | the six colors everything is mixed from, for light and dark. The lab's paint, not a brand |
