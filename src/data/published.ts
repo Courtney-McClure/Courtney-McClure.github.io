@@ -89,7 +89,7 @@ export const doors = {
 export const home = {
   title: "This home",
   lead: {
-    unofficial: "Unofficial: a friend’s tribute, made beside Courtney Rose’s own site and before Courtney Rose was asked. Christopher is here to help, not to take over. All of it is Courtney Rose’s to change, take over or close.",
+    unofficial: "Unofficial: a friend’s tribute, made beside Courtney Rose’s own site and before Courtney Rose was asked. Christopher is here to help, not to take over. It is still finding its fit with what Courtney Rose is doing, and becomes Courtney Rose’s only if Courtney Rose takes the keys. All of it is Courtney Rose’s to change, take over or close.",
     "with-permission": "Made by a friend, Christopher, beside Courtney Rose’s own site, and kept with Courtney Rose’s permission. All of it is still Courtney Rose’s to change, take over or close.",
     theirs: "Courtney Rose holds the keys of this home.",
   }[standing],
