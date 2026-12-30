@@ -46,7 +46,7 @@ export const site = {
     title: "This is not Courtney\u00a0Rose’s own site",
     made: ["This home was made by a friend, Christopher (", " on GitHub), not by Courtney Rose."],
     stands,
-    word: "It is unofficial: a friend’s tribute beside Courtney Rose’s own site. One word from Courtney Rose, and it is changed, handed over or gone.",
+    word: "It is unofficial: a friend’s tribute beside Courtney Rose’s own site. It is still finding its fit with what Courtney Rose is doing, and becomes Courtney Rose’s only if Courtney Rose takes the keys. One word from Courtney Rose, and it is changed, handed over or gone.",
     front: "The real front door is Courtney Rose’s own site, myarchitectera.com.",
     go: "Go to Courtney Rose’s own site",
     ok: "I understand, show me this page",

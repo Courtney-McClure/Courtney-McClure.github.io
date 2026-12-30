@@ -16,7 +16,7 @@ export const standing = "unofficial" as Standing;
 export const asked = "not-asked" as "not-asked" | "told";
 
 /** What Courtney Rose wants said at the foot once the keys are Courtney Rose's. Courtney Rose's own words, or empty: then nothing is said. */
-export const theirWords = "Hello";
+export const theirWords = "";
 
 /** Courtney Rose's own site: the real one, whatever the standing. */
 export const own = { href: "https://myarchitectera.com/", label: "myarchitectera.com" };
@@ -46,12 +46,12 @@ export const everyStanding: Record<Standing, Says> = {
   unofficial: {
     top: {
       before: "Unofficial: a friend set this site up, not Courtney Rose. Courtney Rose’s own site, ",
-      after: ", is the real one, and one word from Courtney Rose hands this one over or takes it down.",
+      after: ", is the real one. This one is still finding its fit, and one word from Courtney Rose hands it over or takes it down.",
     },
     foot: null,
     title: "A home set up for Courtney Rose by a friend",
     tag: " (unofficial)",
-    description: `Unofficial. ${LEAD} Made by a friend, not by Courtney Rose. Courtney Rose’s own site is ${own.label}.`,
+    description: `Unofficial. ${LEAD} Made by a friend, not by Courtney Rose, and still finding its fit. Courtney Rose’s own site is ${own.label}.`,
     lead: LEAD,
   },
   "with-permission": {

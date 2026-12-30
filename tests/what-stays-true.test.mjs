@@ -32,7 +32,7 @@ const plain = (html) => words(html).replace(/ ([,.])/g, "$1");
 test("the one switch: three standings, and each says what is true of it", () => {
   assert.deepEqual(Object.keys(everyStanding), ["unofficial", "with-permission", "theirs"]);
   const { unofficial: now, "with-permission": yes, theirs } = everyStanding;
-  assert.match(flat(now.top), /^Unofficial: a friend set this site up, not Courtney Rose\. .* is the real one, and one word from Courtney Rose hands this one over or takes it down\.$/);
+  assert.match(flat(now.top), /^Unofficial: a friend set this site up, not Courtney Rose\. .* is the real one\. This one is still finding its fit, and one word from Courtney Rose hands it over or takes it down\.$/);
   assert.equal(now.foot, null);
   assert.match(now.title + now.tag, / by a friend \(unofficial\)$/);
   for (const s of [yes, theirs]) {
